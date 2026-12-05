@@ -1,5 +1,5 @@
 uShop Wiki Snapshot
-Generated UTC: 2026-12-04T12:24:30Z
+Generated UTC: 2026-12-05T05:35:14Z
 Page Count: 80
 
 ============================================================
@@ -6183,7 +6183,7 @@ Previous🔢Number Format
 
 Next🎮Custom Click Event - Premium
 
-Last updated 9 days ago
+Last updated 10 days ago
 
 Open the file you want to change
 
@@ -28399,7 +28399,7 @@ Previous🌱Example: Stock (like in life)
 
 Next🏆Example: Daily Rewards
 
-Last updated 13 days ago
+Last updated 14 days ago
 
 Create random placeholder
 
