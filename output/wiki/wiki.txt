@@ -1,5 +1,5 @@
 uShop Wiki Snapshot
-Generated UTC: 2026-12-14T11:54:42Z
+Generated UTC: 2027-01-01T04:54:46Z
 Page Count: 80
 
 ============================================================
@@ -273,7 +273,7 @@ Many, many, other things...
 
 Next🌏Other Language Wiki
 
-Last updated 25 days ago
+Last updated 1 month ago
 
 Links
 
@@ -593,7 +593,7 @@ Previous✨ArcMenu UI - Premium
 
 Next🥉Display Item Add Lore
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Choose Between Two Entries
 
@@ -1093,7 +1093,7 @@ Previous🔀Conditional Display - Premium
 
 Next🔄Menu Configuration Compatibility
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Global vs. Per-Product Lore
 
@@ -1483,7 +1483,7 @@ Previous🥉Display Item Add Lore
 
 Next📂Shops
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Current File Locations
 
@@ -1729,7 +1729,7 @@ Previous🌏Other Language Wiki
 
 Next✅Requirements
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 Redstone Labs - Shop Configuration
 
@@ -2164,6 +2164,12 @@ sellAll already completes the transaction
 
 the return value is only for display, logging, or statistics
 
+Callback overloads for strict cross-server limits
+
+When bungeecord-sync.strict-server-limit is enabled, synchronous sellAll(...) cannot wait for SQL reservations on server-limited products; those products return ERROR and are skipped. Use the callback overload instead:
+
+If you also need an ignore list (shop;;product) or per-product callbacks, use:
+
 10. Manually Execute Give / Take
 
 If you already have a TakeResult or GiveResult and want to execute it yourself, you can use either the result object methods or the helper methods on ShopHelper.
@@ -2235,6 +2241,10 @@ whether to skip actual cost / settlement
 whether to enable max-sell logic
 
 If you simply want your external plugin to perform one normal buy or sell, this is the most direct code path.
+
+Note: When bungeecord-sync.strict-server-limit is enabled and the product has a server-wide limit, the synchronous startBuy / startSell calls return ProductTradeStatus.ERROR. Use the Consumer<ProductTradeStatus> callback overloads for cross-server safety:
+
+For synchronous read-only status previews (such as rendering GUI icons), use BuyProductMethod.checkBuy(item, player, multi) or SellProductMethod.checkSell(item, player, multi).
 
 Still, this is internal API usage, so it is less stable than using the api package.
 
@@ -2596,7 +2606,7 @@ Together, these show the hook style UltimateShop expects.
 
 Previous🌈Earn Limit
 
-Last updated 2 days ago
+Last updated 14 days ago
 
 Add as dependency
 
@@ -2627,6 +2637,8 @@ plugin.yml
 9. Bulk Sell: ShopHelper.sellAll
 
 This method already performs the real transaction
+
+Callback overloads for strict cross-server limits
 
 10. Manually Execute Give / Take
 
@@ -2789,6 +2801,18 @@ ShopHelper.giveThing(0, 0, player, 1.0D, result); // duplicates rewards
 
 Copy
 
+ShopHelper.sellAll(player, player.getInventory(), 1.0D, result -> {
+// Runs after all candidate products are processed
+});
+
+Copy
+
+ShopHelper.sellAll(player, storage, ignoredItems, 1.0D,
+(product, status) -> { /* Called for each completed sale */ },
+() -> { /* Called when finished */ });
+
+Copy
+
 TakeResult takeResult = ShopHelper.getBuyPrices(player.getInventory(), player, 1);
 if (takeResult != null && takeResult.getResultBoolean()) {
 takeResult.take(0, 1, player.getInventory(), player);
@@ -2837,6 +2861,16 @@ import cn.superiormc.ultimateshop.methods.Product.SellProductMethod;
 import cn.superiormc.ultimateshop.methods.ProductTradeStatus;
 
 ProductTradeStatus status = SellProductMethod.startSell(item, player, true, false, false, 3);
+
+Copy
+
+BuyProductMethod.startBuy(item, player, true, false, 3, status -> {
+// Runs when the trade finishes
+});
+
+SellProductMethod.startSell(item, player, true, false, false, 3, status -> {
+// Runs when the trade finishes
+});
 
 Copy
 
@@ -3323,7 +3357,7 @@ Previous🔖Example: Discount
 
 Next🔴Dynamic Price Status - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Enable Math Calculation
 
@@ -3716,7 +3750,7 @@ Previous🔄Dynamic Price
 
 Next🌏Advanced Language Managment
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Dynamic Price Status
 
@@ -4006,7 +4040,7 @@ Previous🔴Dynamic Price Status - Premium
 
 Next🎨Color Code
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Default Language
 
@@ -4340,7 +4374,7 @@ Previous🌏Advanced Language Managment
 
 Next💴Easy Prices
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 MiniMessage
 
@@ -4639,7 +4673,7 @@ Previous✏️In-game Editor - Premium
 
 Next🔍Custom Item Match Method
 
-Last updated 2 months ago
+Last updated 3 months ago
 
 Options
 
@@ -4994,7 +5028,7 @@ Previous🎮Custom Click Event - Premium
 
 Next🔑Give Item Method
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 Default Item Match Method
 
@@ -5339,7 +5373,7 @@ Previous💳Log Transaction - Premium
 
 NextDevelop Guide
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 EconomyLimit
 
@@ -5662,7 +5696,7 @@ Previous🎨Color Code
 
 Next🧪Example: Sell Income Limits
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 ============================================================
 Title: 🔑Give Item Method | UltimateShop Wiki
@@ -5900,7 +5934,7 @@ Previous🔍Custom Item Match Method
 
 Next💳Log Transaction - Premium
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 BUKKIT
 
@@ -6183,7 +6217,7 @@ Previous🔢Number Format
 
 Next🎮Custom Click Event - Premium
 
-Last updated 19 days ago
+Last updated 1 month ago
 
 Open the file you want to change
 
@@ -6417,7 +6451,7 @@ Previous💾Saved Item (Item Manager)
 
 Next🌐Multi Server Sync - Premium
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 ============================================================
 Title: 💳Log Transaction - Premium | UltimateShop Wiki
@@ -6671,7 +6705,7 @@ Previous🔑Give Item Method
 
 Next🌈Earn Limit
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Format available placeholders:
 
@@ -6880,23 +6914,139 @@ On this page
 
 🌐Multi Server Sync - Premium
 
-Due to the backward compatibility of Velocity with BungeCord's Plugin Message feature, Velocity users should also be able to use this feature.
+This feature syncs server-wide limits, global buy/sell counts, global dynamic prices, and global random/custom placeholders across multiple servers.
 
-Change Spigot server's spigot.yml file's bungeecord option value to true.
+No overselling: If two players on different servers try to buy the last globally limited item at the same time, only one succeeds.
 
-Change proxy server's config.yml file's ip_forward option value to true.
+Live price updates: After a trade changes a global counter, other servers refresh open shop menus automatically. Even if a notification is missed, each server reconciles counts with the database roughly every 30 seconds.
 
-Change UltimateShop plugin's config.yml file's database.enabled option value to true, then setup your database settings.
+Requirements
 
-Change UltimateShop plugin's config.yml file's bungeecord-sync.enabled option value to true.
+Before enabling sync, make sure:
 
-Like most plugins, UltimateShop does not verify the accuracy and synchronization of data across different servers in BungeCord. If your BungeCord is experiencing data synchronization issues, you can try increasing the cache.load-delay value in the config.yml file. If your server is a large proxy server with very high synchronization requirements, we recommend that you choose other plugins.
+Same plugin version: Upgrade UltimateShop on all backend servers together.
+
+Matching shop configs: Keep product IDs, shared counter groups, limits, increments, and reset rules the same on every server.
+
+One shared database: Connect every server to the same MySQL, MariaDB, PostgreSQL, or H2 TCP database.
+
+⚠️ Local SQLite and embedded H2 cannot be used for cross-server sync because servers cannot share each other's local files.
+
+Quick Setup
+
+1. Configure your proxy
+
+Velocity supports BungeeCord's plugin messaging channel, so it works as well.
+
+Backend spigot.yml: set bungeecord to true.
+
+Proxy config.yml: set ip_forward to true (on Velocity, enable its own player forwarding).
+
+2. Connect every server to the same database
+
+Enable database in each server's config.yml and point them to the same database:
+
+3. Enable sync (pick one primary server)
+
+Enable bungeecord-sync in each server's config.yml:
+
+Pick 1 primary server: Set save-server-cache: true on only one server and false on every other server. The primary server saves global placeholders and rolls global random placeholders (except ONCE mode).
+
+You will not lose trades: every backend still writes its own committed trade counts directly to the database. Setting false on other servers only stops them from overwriting global placeholders.
+
+If the primary server is offline or misconfigured, other servers will ask it every 5 seconds for missing/expired random placeholders and display an empty string until a value arrives.
+
+Keep oversell protection enabled: strict-server-limit defaults to true in new configs. If you are upgrading from an older config, check whether it was set to false and change it to true.
+
+Optional: Use Redis for Notifications
+
+By default, UltimateShop sends notifications through BungeeCord plugin messages. However, proxy messaging requires at least one online player on a server to send or receive messages, so empty servers will miss them.
+
+If you want empty servers to stay notified, enable Redis on every server:
+
+Redis only carries notifications: Actual limits and trade counts still live in your shared SQL database. If Redis is misconfigured or disconnects, UltimateShop falls back to BungeeCord notifications automatically and re-syncs counts from SQL once Redis reconnects.
+
+Offline servers: On first startup with Redis enabled, UltimateShop downloads any missing jars from Maven Central into plugins/UltimateShop/libs/. If your server has no internet access, place these 5 files there manually and set auto-download: false:
+
+jedis-5.0.2.jar
+
+commons-pool2-2.11.1.jar
+
+json-20231013.jar
+
+gson-2.10.1.jar
+
+slf4j-api-1.7.36.jar
+
+FAQ & Troubleshooting
+
+Why does a player see error.stock-unavailable ("Global stock is unavailable")?
+Before taking money or giving items for a server-limited product, the plugin reserves a slot in the shared database. If the database is unreachable, not a shared SQL database, or the player still has another limited trade finishing (for example, rapid clicking), the trade is blocked to prevent overselling.
+
+What if two players click buy at the exact same millisecond?
+They may both get the same quoted price, but the global limit will never be exceeded—each player still has to reserve their own slot in SQL. Once committed, open shop menus on other servers refresh to the new price.
+
+What should I do after a server crash?
+If rows remain in ultimateshop_reservations, a trade was interrupted mid-flight. Do not wipe the whole table. Check whether payment, delivery, and the committed count actually happened for each row before removing it.
+
+Player data looks outdated right after switching servers
+Personal limits and favourites are saved on quit and loaded on join. If players transfer very quickly and see stale data, try increasing cache.load-delay in config.yml.
+
+For developers
+For trades with strict server-wide limits, use the callback overloads of BuyProductMethod.startBuy, SellProductMethod.startSell, or ShopHelper.sellAll (synchronous calls return ERROR because they cannot wait for a reservation). For synchronous read-only previews, use BuyProductMethod.checkBuy / SellProductMethod.checkSell. See the Developer Guide.
 
 Previous🌍Localized Item Name - Premium
 
 Next🔢Number Format
 
-Last updated 4 months ago
+Last updated 14 days ago
+
+Requirements
+
+Quick Setup
+
+1. Configure your proxy
+
+2. Connect every server to the same database
+
+3. Enable sync (pick one primary server)
+
+Optional: Use Redis for Notifications
+
+FAQ & Troubleshooting
+
+Copy
+
+database:
+enabled: true
+jdbc-url: "jdbc:mysql://localhost:3306/ultimateshop?useSSL=false&autoReconnect=true"
+properties:
+user: root
+password: 123456
+
+Copy
+
+bungeecord-sync:
+enabled: true
+save-server-cache: true # true on ONLY ONE primary server; false on all others
+strict-server-limit: true # true on every server
+
+Copy
+
+bungeecord-sync:
+redis:
+enabled: true
+uri: "" # Optional full Redis URI; leave blank to use the fields below
+host: "localhost"
+port: 6379
+username: ""
+password: ""
+database: 0
+ssl: false
+timeout-ms: 3000
+channel: "ultimateshop:sync" # Must match on every server
+server-id: "" # Leave blank for an auto-generated ID, or give each server a unique name
+auto-download: true
 
 ============================================================
 Title: 🔢Number Format | UltimateShop Wiki
@@ -7149,7 +7299,7 @@ Previous🌐Multi Server Sync - Premium
 
 Next✏️In-game Editor - Premium
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Built-in number format
 
@@ -7430,7 +7580,7 @@ Previous🎁Sell Chest - Premium
 
 Next🌍Localized Item Name - Premium
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 Create your item
 
@@ -8106,7 +8256,7 @@ Previous💴Easy Prices
 
 Next🪄Sell Stick - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Usage
 
@@ -8375,7 +8525,7 @@ Previous🧪Example: Sell Income Limits
 
 Next🎁Sell Chest - Premium
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 ============================================================
 Title: 🎬Action Format | UltimateShop Wiki
@@ -8844,7 +8994,7 @@ Previous🖼️Display Item Format
 
 Next⚖️Condition Format
 
-Last updated 2 months ago
+Last updated 3 months ago
 
 General Options
 
@@ -9662,7 +9812,7 @@ Previous🎬Action Format
 
 Next➗Math Calculate Format
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 General Options
 
@@ -10056,7 +10206,7 @@ Previous💹EconomyFormat™
 
 Next🎬Action Format
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Single
 
@@ -10315,7 +10465,7 @@ Previous🌉ItemBridge
 
 Next🖼️Display Item Format
 
-Last updated 2 days ago
+Last updated 20 days ago
 
 Hook Economy
 
@@ -10599,7 +10749,7 @@ Previous📊Understanding YAML/This wiki
 
 Next📝ItemFormat™
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Item parameter possible value list
 
@@ -10964,7 +11114,7 @@ PreviousTesting Paper Components
 
 Next💹EconomyFormat™
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Supported Plugin List
 
@@ -11496,7 +11646,7 @@ Previous🛒Info of ItemFormat™
 
 NextComponent Format
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 Hook Item
 
@@ -12642,7 +12792,7 @@ Previous📝ItemFormat™
 
 NextTesting Paper Components
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 Server version support
 
@@ -13553,7 +13703,7 @@ PreviousComponent Format
 
 Next🌉ItemBridge
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 ============================================================
 Title: ➗Math Calculate Format | UltimateShop Wiki
@@ -13917,7 +14067,7 @@ Previous⚖️Condition Format
 
 Next📚Menu System
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Result precision
 
@@ -14264,7 +14414,7 @@ Previous🆚Compare
 
 Next🛒Info of ItemFormat™
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Basic Syntax
 
@@ -14760,7 +14910,7 @@ Previous🛠️Configuration files
 
 Next📊Data
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 FAQ:
 
@@ -15059,7 +15209,7 @@ Premium version supports a graphical Dialog layout with custom backgrounds, butt
 ✅
 
 Multi Server Sync
-Premium version supports sync global server's data with multi server in one proxy server. For more info, please view Multi Server Sync page.
+Premium version supports syncing global data and dynamic prices across servers, with shared SQL reservations to prevent overselling. For more info, please view Multi Server Sync page.
 
 ❌
 
@@ -15272,7 +15422,7 @@ Previous❓FAQ
 
 Next📊Understanding YAML/This wiki
 
-Last updated 18 days ago
+Last updated 14 days ago
 
 ============================================================
 Title: 🔗Compatibility | UltimateShop Wiki
@@ -15645,7 +15795,7 @@ Previous⚙️Install
 
 Next🛠️Configuration files
 
-Last updated 2 days ago
+Last updated 20 days ago
 
 Direct compatibility
 
@@ -16021,7 +16171,7 @@ Previous🔗Compatibility
 
 Next⌨️Commands & Permissions
 
-Last updated 18 days ago
+Last updated 14 days ago
 
 Copy
 
@@ -16558,6 +16708,26 @@ password: 123456
 # Premium version only.
 bungeecord-sync:
 enabled: false
+# Only one primary server should save global placeholders. Shared SQL counts are written per trade.
+save-server-cache: true
+# Reserve global buy/sell limits in shared SQL before charging or delivering items.
+# If shared SQL is unavailable, limited trades are rejected. Redis only carries notifications.
+strict-server-limit: true
+# Optional Pub/Sub notifications. Auto-downloads Jedis jars into plugins/UltimateShop/libs/.
+redis:
+enabled: false
+uri: ""
+host: "localhost"
+port: 6379
+username: ""
+password: ""
+database: 0
+ssl: false
+timeout-ms: 3000
+channel: "ultimateshop:sync"
+# Auto-generated UUID when blank.
+server-id: ""
+auto-download: true
 
 prices:
 example:
@@ -16864,7 +17034,7 @@ Previous⌨️Commands & Permissions
 
 Next🚀Performance
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Data Type
 
@@ -17175,7 +17345,7 @@ Previous🚀Performance
 
 Next🆚Compare
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Q: Player don't cost money when buy product.
 
@@ -17438,7 +17608,7 @@ Previous✅Requirements
 
 Next🔗Compatibility
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 ============================================================
 Title: 🚀Performance | UltimateShop Wiki
@@ -17701,7 +17871,7 @@ Previous📊Data
 
 Next❓FAQ
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Do not use ANY, ALL price/product mode unless necessary.
 
@@ -18057,7 +18227,7 @@ Previous💬Config Pack
 
 Next⚙️Install
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Java Version
 
@@ -18531,7 +18701,7 @@ Previous🛍️Shop Menus
 
 Next🔍Search Menus - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Choose Menus and Caps
 
@@ -18968,7 +19138,7 @@ Previous🔍Search Menus - Premium
 
 Next💰Item Sell Menus
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Add Products to Favourites
 
@@ -19302,7 +19472,7 @@ Previous📐Graphical UI Layout - Premium
 
 Next🛍️Shop Menus
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Create a Navigation Menu
 
@@ -19651,7 +19821,7 @@ Previous❤️Favourite Menus - Premium
 
 Next🛒Sell All Menu
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Create an Item Deposit Menu
 
@@ -20039,7 +20209,7 @@ Previous🔽Buy More Menus
 
 Next❤️Favourite Menus - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Inventory Example
 
@@ -20325,7 +20495,7 @@ Previous💰Item Sell Menus
 
 Next🎨UI Modes
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Open the Menu
 
@@ -20628,7 +20798,7 @@ Previous🔲Common Menus
 
 Next🔽Buy More Menus
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Create a Shop and Template
 
@@ -21049,7 +21219,7 @@ Previous🪨Ore UI - Premium
 
 Next🔀Conditional Display - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Enable ArcMenu
 
@@ -21442,7 +21612,7 @@ Previous📦Inventory UI
 
 Next💬Native Dialog UI - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Enable Forms
 
@@ -21829,7 +21999,7 @@ Previous🛏️Bedrock Form UI - Premium
 
 Next🪨Ore UI - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Enable Native Dialog
 
@@ -22106,7 +22276,7 @@ Previous🎨UI Modes
 
 Next🛏️Bedrock Form UI - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Select Inventory UI
 
@@ -22487,7 +22657,7 @@ Previous💬Native Dialog UI - Premium
 
 Next✨ArcMenu UI - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Enable Ore
 
@@ -22960,7 +23130,7 @@ Previous🛒Sell All Menu
 
 Next📦Inventory UI
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Available Presentations
 
@@ -23359,7 +23529,7 @@ Previous⚙️Menu Configuration & Inheritance
 
 Next📐Graphical UI Layout - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Complete Button Menu Example
 
@@ -23816,7 +23986,7 @@ Previous📚Menu System
 
 Next🧱Layout & Buttons
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 File Locations
 
@@ -24224,7 +24394,7 @@ Previous➗Math Calculate Format
 
 Next⚙️Menu Configuration & Inheritance
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Create Your First Menu
 
@@ -24771,7 +24941,7 @@ Previous🧱Layout & Buttons
 
 Next🔲Common Menus
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Start from a Shared Style
 
@@ -25274,7 +25444,7 @@ Previous📐Graphical UI Layout - Premium
 
 Next🛍️Shop Menus
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Create a Navigation Menu
 
@@ -25516,7 +25686,7 @@ Previous🎉Welcome
 
 Next💬Config Pack
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 ============================================================
 Title: 🔧Built-in Placeholders | UltimateShop Wiki
@@ -26074,7 +26244,7 @@ Previous🏆Example: Daily Rewards
 
 Next🎲Random Placeholder - Premium
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Built-in Placeholders List
 
@@ -26362,7 +26532,7 @@ Previous🎲Random Placeholder - Premium
 
 Next🗯️Custom Placeholder
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 Config
 
@@ -26642,7 +26812,7 @@ Previous⛓️Conditional Placeholder - Premium
 
 Next🔖Example: Discount
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Config
 
@@ -26896,7 +27066,7 @@ Previous🗯️Custom Placeholder
 
 Next🔄Dynamic Price
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Create Conditional Placeholder
 
@@ -27320,7 +27490,7 @@ Previous🔧Built-in Placeholders
 
 Next⛓️Conditional Placeholder - Premium
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 Config
 
@@ -27675,7 +27845,7 @@ Previous💹Price Modifier
 
 Next🌱Example: Stock (like in life)
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Product A - VIP Limits
 
@@ -28073,7 +28243,7 @@ Previous📅Example: Daily Shop/Rotating Shop
 
 Next🔧Built-in Placeholders
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Copy
 
@@ -28410,7 +28580,7 @@ Previous🌱Example: Stock (like in life)
 
 Next🏆Example: Daily Rewards
 
-Last updated 23 days ago
+Last updated 1 month ago
 
 Create random placeholder
 
@@ -28843,7 +29013,7 @@ Previous⚡Example: Common Usage
 
 Next📅Example: Daily Shop/Rotating Shop
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Set dynamic value for your product configs
 
@@ -29579,7 +29749,7 @@ Previous💰Sell Multiplier - Premium
 
 Next⚡Example: Common Usage
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 Item Matching vs Price Modifier
 
@@ -30814,7 +30984,7 @@ Previous💰Product Configuration: Single Entry
 
 Next🔗Shared Product Data - Premium
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 Reset
 
@@ -31541,7 +31711,7 @@ Previous📂Shops
 
 Next💰Product Configuration: Single Entry
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 Model
 
@@ -32110,7 +32280,7 @@ Previous🛒Products
 
 Next♻️Product Config: Buy/Sell Times Reset
 
-Last updated 18 days ago
+Last updated 1 month ago
 
 What Is a Single Entry?
 
@@ -32948,7 +33118,7 @@ Previous♻️Product Config: Buy/Sell Times Reset
 
 Next💰Sell Multiplier - Premium
 
-Last updated 4 months ago
+Last updated 5 months ago
 
 Overview
 
@@ -33292,7 +33462,7 @@ Previous🔄Menu Configuration Compatibility
 
 Next🛒Products
 
-Last updated 1 month ago
+Last updated 2 months ago
 
 Create the shop
 
